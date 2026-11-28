@@ -473,7 +473,8 @@ public abstract class AbstractTest {
      */
     protected void type(String s) throws Exception {
         var dummySource = new Button();
-        for (var c : s.toCharArray()) {
+        for (var i = 0; i < s.length(); i++) {
+            var c = s.charAt(i);
             var event = new KeyEvent(dummySource, 0, 0, 0, 0, c, 0);
             systemIn.keyPressed(event);
             waitCycles(21000); // Wait at least one interrupt.

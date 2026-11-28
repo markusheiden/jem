@@ -109,7 +109,8 @@ public class KeyboardBuffer extends ClockEvent {
 
     private void type(String text, long tick, boolean exact) {
         var previous = ' ';
-        for (var c : text.toCharArray()) {
+        for (int i = 0, length = text.length(); i < length; i++) {
+            var c = text.charAt(i);
             // Windows line separator "\r\n": Type only one return.
             if (!(c == '\n' && previous == '\r')) {
                 var petscii = toPetscii(c);

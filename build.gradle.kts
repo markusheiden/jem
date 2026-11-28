@@ -77,9 +77,9 @@ tasks.withType<JavaCompile>().configureEach {
     ))
 
     options.errorprone {
-        // Check just the null safety and missing @Override annotations.
+        // Check just the null safety, missing @Override annotations and loops over toCharArray().
         disableAllChecks = true
-        error("NullAway", "MissingOverride")
+        error("NullAway", "MissingOverride", "LoopOverCharArray")
         option("NullAway:AnnotatedPackages", "de.heiden.jem")
         option("NullAway:JSpecifyMode", "true")
     }
