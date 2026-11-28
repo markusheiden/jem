@@ -2,6 +2,7 @@ package de.heiden.jem.models.c64.components.vic;
 
 import de.heiden.jem.components.clock.ClockedComponent;
 import de.heiden.jem.components.clock.Tick;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Display unit of VIC.
@@ -17,8 +18,7 @@ public abstract class AbstractDisplayUnit implements ClockedComponent {
     private final int width;
     private final int height;
 
-    @SuppressWarnings("NullAway.Init")
-    private IScreenListener listener;
+    private @Nullable IScreenListener listener;
 
     /**
      * Screen buffer for rendering.
@@ -107,6 +107,7 @@ public abstract class AbstractDisplayUnit implements ClockedComponent {
         }
         screenToDisplay = screen;
 
+        var listener = this.listener;
         if (listener != null) {
             listener.newScreenRendered();
         }
