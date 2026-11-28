@@ -327,6 +327,7 @@ public final class CPU6510State {
     /**
      * toString.
      */
+    @Override
     public String toString() {
         return
                 "PC=" + HexUtil.hexWord(PC) +
@@ -342,6 +343,7 @@ public final class CPU6510State {
     /**
      * equals.
      */
+    @Override
     public boolean equals(Object o) {
         return o instanceof CPU6510State state &&
                PC == state.PC && S == state.S && getP() == state.getP() &&
@@ -352,6 +354,7 @@ public final class CPU6510State {
     /**
      * hashCode.
      */
+    @Override
     public int hashCode() {
         return PC;
     }
