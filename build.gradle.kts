@@ -73,13 +73,72 @@ tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf(
         // Persist parameter names for reflection.
         "-parameters",
+        // Fail on the warnings of Error Prone too.
+        "-Werror",
         "--add-exports=$continuationExports"
     ))
 
     options.errorprone {
-        // Check just the null safety, missing @Override annotations and loops over toCharArray().
-        disableAllChecks = true
+        // Enable all checks, including the ones disabled by default and the suggestions.
+        allDisabledChecksAsWarnings = true
+        allSuggestionsAsWarnings = true
         error("NullAway", "MissingOverride", "LoopOverCharArray")
+        // Checks with findings in the code.
+        disable(
+            "AddNullMarkedToClass",
+            "AssertFalse",
+            "AvoidObjectArrays",
+            "BooleanParameter",
+            "CanIgnoreReturnValueSuggester",
+            "CatchingUnchecked",
+            "CheckedExceptionNotThrown",
+            "ClassCanBeStatic",
+            "ClassNamedLikeTypeParameter",
+            "ConstantField",
+            "DefaultCharset",
+            "DefaultLocale",
+            "EffectivelyPrivate",
+            "EmptyBlockTag",
+            "EnumOrdinal",
+            "EqualsMissingNullable",
+            "FieldCanBeFinal",
+            "HidingField",
+            "IdentifierName",
+            "ImmutableEnumChecker",
+            "ImmutableMemberCollection",
+            "InconsistentCapitalization",
+            "InconsistentOverloads",
+            "InterruptedExceptionSwallowed",
+            "Interruption",
+            "InvalidBlockTag",
+            "Java8ApiChecker",
+            "MethodCanBeStatic",
+            "MissingJavadoc",
+            "NonAtomicVolatileUpdate",
+            "OperatorPrecedence",
+            "PreferJavaTimeOverload",
+            "PrivateConstructorForUtilityClass",
+            "ProtectedMembersInFinalClass",
+            "RedundantNullCheck",
+            "ReferenceEquality",
+            "RequireNonNullRefactoring",
+            "StreamResourceLeak",
+            "StringCaseLocaleUsage",
+            "SuppressWarningsWithoutExplanation",
+            "SystemOut",
+            "ThreadPriorityCheck",
+            "ThrowsUncheckedException",
+            "TooManyParameters",
+            "TraditionalJavadocToMarkdown",
+            "UngroupedOverloads",
+            "UnsafeReflectiveConstructionCast",
+            "UnusedMethod",
+            "UnusedVariable",
+            "Var",
+            "VarWithPrimitive",
+            "WildcardImport",
+            "YodaCondition"
+        )
         option("NullAway:AnnotatedPackages", "de.heiden.jem")
         option("NullAway:JSpecifyMode", "true")
     }
