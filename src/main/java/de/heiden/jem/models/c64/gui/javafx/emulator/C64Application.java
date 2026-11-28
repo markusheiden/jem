@@ -85,9 +85,9 @@ public class C64Application extends Application {
     private Clock createClock() throws Exception {
         var clockClass = getParameters().getNamed().get("clock");
         if (clockClass == null) {
-            throw new IllegalArgumentException("Clock ");
+            throw new IllegalArgumentException("Clock not specified");
         }
-        return (Clock) Class.forName(clockClass).getConstructor().newInstance();
+        return Class.forName(clockClass).asSubclass(Clock.class).getConstructor().newInstance();
     }
 
     @Override
