@@ -2,6 +2,9 @@ package de.heiden.jem.components.clock;
 
 import org.serialthreads.Interruptible;
 
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+
 import static java.lang.Thread.interrupted;
 
 /**
@@ -17,7 +20,7 @@ public final class CounterComponent implements ClockedComponent {
     /**
      * Count.
      */
-    private volatile long count;
+    private final AtomicInteger count = new AtomicInteger();
 
     @Override
     public String getName() {
@@ -33,8 +36,7 @@ public final class CounterComponent implements ClockedComponent {
     @Interruptible
     public void run() {
         while (!interrupted()) {
-            count++;
-            if (count % 10 == 0) {
+            if (count.incrementAndGet() % 10 == 0) {
                 System.out.print(".");
             }
             tick.waitForTick();
@@ -44,12 +46,12 @@ public final class CounterComponent implements ClockedComponent {
     /**
      * Count.
      */
-    public long getCount() {
-        return count;
+    public int getCount() {
+        return count.get();
     }
 
     @Override
     public String toString() {
-        return Long.toString(count);
+        return count.toString();
     }
 }
