@@ -3,7 +3,6 @@ package de.heiden.jem.components.clock;
 import org.serialthreads.Interruptible;
 
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 
 import static java.lang.Thread.interrupted;
 
