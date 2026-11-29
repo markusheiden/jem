@@ -87,7 +87,7 @@ public abstract class D64SuiteArgumentsProvider implements ArgumentsProvider, An
         var d64 = new D64(35, false);
         d64.load(Files.newInputStream(Paths.get(start.toURI())));
         return d64.getDirectory().getFiles().stream()
-                .filter(file -> file.getMode().getType() == PRG)
+                .filter(file -> file.getMode().type() == PRG)
                 .filter(file -> filter.test(StringUtil.read(file.getName())))
                 .map(file -> Arguments.of(d64.read(file), StringUtil.read(file.getName())));
     }
