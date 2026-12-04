@@ -455,6 +455,8 @@ public abstract class AbstractTest {
     }
 
     @AfterEach
+    // c64 is null, if the test did not create it.
+    @SuppressWarnings("RedundantNullCheck")
     public void tearDown() throws Exception {
         if (c64 != null) {
             c64.setSystemOut(null);

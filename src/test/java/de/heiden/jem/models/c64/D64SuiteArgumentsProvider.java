@@ -50,9 +50,6 @@ public abstract class D64SuiteArgumentsProvider implements ArgumentsProvider, An
     @Override
     public void accept(D64SuiteSource source) {
         resource = source.resource();
-        if (resource == null) {
-            throw new NullPointerException("Resource has to be specified.");
-        }
 
         ignore = new HashSet<>(List.of(source.ignore()));
         ignore.remove("NULL");

@@ -48,9 +48,6 @@ public class ProgramSuiteArgumentsProvider implements ArgumentsProvider, Annotat
     @Override
     public void accept(ProgramSuiteSource source) {
         resource = source.resource();
-        if (resource == null) {
-            throw new NullPointerException("Resource has to be specified.");
-        }
 
         ignore = new HashSet<>(List.of(source.ignore()));
         ignore.remove("NULL");
