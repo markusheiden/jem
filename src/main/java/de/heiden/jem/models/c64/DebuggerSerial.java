@@ -3,8 +3,9 @@ package de.heiden.jem.models.c64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JFrame;
+import java.awt.BorderLayout;
+import java.awt.Component;
 
 import static java.awt.BorderLayout.CENTER;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;

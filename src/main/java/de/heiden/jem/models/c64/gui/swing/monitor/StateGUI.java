@@ -5,8 +5,8 @@ import de.heiden.c64dt.gui.swing.JC64TextArea;
 import de.heiden.jem.models.c64.components.cpu.CPU6510;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JPanel;
+import java.awt.BorderLayout;
 
 /**
  * GUI for showing the state of the processor.

@@ -132,8 +132,7 @@ tasks.withType<JavaCompile>().configureEach {
             "UnusedMethod",
             "UnusedVariable",
             "Var",
-            "VarWithPrimitive",
-            "WildcardImport"
+            "VarWithPrimitive"
         )
         option("NullAway:AnnotatedPackages", "de.heiden.jem")
         option("NullAway:JSpecifyMode", "true")

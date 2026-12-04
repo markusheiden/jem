@@ -5,7 +5,8 @@ import de.heiden.jem.models.c64.components.C64;
 import de.heiden.jem.models.c64.components.VideoSystem;
 import org.jspecify.annotations.Nullable;
 
-import javax.swing.*;
+import javax.swing.JFrame;
+import javax.swing.WindowConstants;
 
 /**
  * Application for C64 emulation.
