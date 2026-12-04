@@ -212,6 +212,8 @@ public abstract class AbstractClock implements Clock {
     }
 
     @Override
+    // Identity is intended.
+    @SuppressWarnings("ReferenceEquality")
     public void addClockEvent(long tick, ClockEvent newEvent) {
         assert tick > getTick() : "tick > getTick()";
 

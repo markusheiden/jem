@@ -107,6 +107,8 @@ public class C64Bus implements BusDevice, Patchable {
      * @param openBus
      *         Device for the areas without a device $DE00-$DFFF.
      */
+    // Identity is intended.
+    @SuppressWarnings("ReferenceEquality")
     public C64Bus(
             BusDevice ram,
             BusDevice basic,

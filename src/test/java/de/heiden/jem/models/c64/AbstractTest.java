@@ -408,6 +408,8 @@ public abstract class AbstractTest {
      * @param screenCapture
      *         Capture screen and print it to {@link System#out}?.
      */
+    // Identity is intended.
+    @SuppressWarnings("ReferenceEquality")
     protected final void doTestBorderResult(int maxSeconds, boolean screenCapture) throws Exception {
         // Test programs may change the border temporarily while running, so the border color has to be stable.
         var passed = stable(greenBorder);

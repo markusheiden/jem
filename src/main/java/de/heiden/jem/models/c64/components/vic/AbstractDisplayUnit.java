@@ -97,6 +97,8 @@ public abstract class AbstractDisplayUnit implements ClockedComponent {
      * @param screen
      *         New rendered screen.
      */
+    // Identity is intended.
+    @SuppressWarnings("ReferenceEquality")
     protected final synchronized void rendered(byte[] screen) {
         if (screenToDisplay == screenDisplaying) {
             screenRender = screenSpare;
