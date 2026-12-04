@@ -118,7 +118,7 @@ public final class InputPortImpl implements InputPort {
     /**
      * Update the current value of thee input port.
      */
-    protected void updateInputPort() {
+    void updateInputPort() {
         var inputData = 0xFF;
         var inputMask = 0x00;
         for (var port : outputPorts) {
@@ -137,7 +137,7 @@ public final class InputPortImpl implements InputPort {
     /**
      * Notify all listeners.
      */
-    protected void notifyInputPortListeners() {
+    void notifyInputPortListeners() {
         var inputData = this.inputData;
         var inputMask = this.inputMask;
         for (var listener : inputListeners) {

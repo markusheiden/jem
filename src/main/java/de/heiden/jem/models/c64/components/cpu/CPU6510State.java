@@ -9,7 +9,7 @@ public final class CPU6510State {
     /**
      * Stack base address.
      */
-    protected static final int STACK = 0x0100;
+    static final int STACK = 0x0100;
 
     public static final int N_BIT = 1 << 7;
     public static final int V_BIT = 1 << 6;

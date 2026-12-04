@@ -118,7 +118,6 @@ tasks.withType<JavaCompile>().configureEach {
             "OperatorPrecedence",
             "PreferJavaTimeOverload",
             "PrivateConstructorForUtilityClass",
-            "ProtectedMembersInFinalClass",
             "RedundantNullCheck",
             "ReferenceEquality",
             "RequireNonNullRefactoring",

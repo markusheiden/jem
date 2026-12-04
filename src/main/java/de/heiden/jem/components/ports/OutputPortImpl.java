@@ -100,7 +100,7 @@ public final class OutputPortImpl implements OutputPort {
     /**
      * Notify all listeners.
      */
-    protected void notifyOutputPortListeners() {
+    void notifyOutputPortListeners() {
         var outputData = this.outputData;
         var outputMask = this.outputMask;
         for (var listener : outputListeners) {
