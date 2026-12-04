@@ -22,6 +22,6 @@ class ShxyTest extends AbstractTest {
     @ProgramSuiteSource(resource = "/vice-emu-testprogs/CPU/shxy/shxy1.prg", ignore = "shx-t2")
     void test(Path program, String programName) throws Exception {
         // shx-test loops over all values of X and all pages, which takes about 150 seconds.
-        testBorderResult(program, "shx-test".equals(programName) ? 200 : 60, true);
+        testBorderResult(program, programName.equals("shx-test") ? 200 : 60, true);
     }
 }

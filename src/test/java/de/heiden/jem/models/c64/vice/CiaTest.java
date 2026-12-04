@@ -37,7 +37,7 @@ class CiaTest extends AbstractTest {
     @ParameterizedTest(name = "{1}")
     void ciaVarious(Path program, String programName) throws Exception {
         // cia15 loops over all timer values.
-        testBorderResult(program, "cia15".equals(programName) ? 180 : 30, false);
+        testBorderResult(program, programName.equals("cia15") ? 180 : 30, false);
     }
 
     @ProgramSuiteSource(resource = "/vice-emu-testprogs/CIA/dd0dtest/dd0dtest.prg")

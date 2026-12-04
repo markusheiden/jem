@@ -20,7 +20,7 @@ class Acid800Test extends AbstractTest {
     @ProgramSuiteSource(resource = "/vice-emu-testprogs/CPU/Acid800/cpu_decimal.prg")
     void test(Path program, String programName) throws Exception {
         videoSystem = videoSystemOf(programName);
-        if ("cpu_timing".equals(programName)) {
+        if (programName.equals("cpu_timing")) {
             // cpu_timing waits for the start of the frame by polling every 8 cycles, so its result depends on its start:
             // Started at the regular position of the raster beam, its first loop ends just in the cycle,
             // in which raster line 17 starts, instead of in raster line 16.
