@@ -3,6 +3,8 @@ package de.heiden.jem.models.c64.components;
 import de.heiden.jem.models.c64.components.cia.TodInput;
 import de.heiden.jem.models.c64.components.vic.VicModel;
 
+import static java.util.Locale.ROOT;
+
 /**
  * Video system of a C64: Defines its VIC, the frequency of its CPU clock and of its power line.
  */
@@ -46,7 +48,7 @@ public enum VideoSystem {
      * Video system selected by the system property {@link #PROPERTY}, PAL by default.
      */
     public static VideoSystem selected() {
-        return valueOf(System.getProperty(PROPERTY, PAL.name()).toUpperCase());
+        return valueOf(System.getProperty(PROPERTY, PAL.name()).toUpperCase(ROOT));
     }
 
     /**

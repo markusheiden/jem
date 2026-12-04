@@ -125,7 +125,6 @@ tasks.withType<JavaCompile>().configureEach {
             "ReferenceEquality",
             "RequireNonNullRefactoring",
             "StreamResourceLeak",
-            "StringCaseLocaleUsage",
             "SuppressWarningsWithoutExplanation",
             "SystemOut",
             "ThreadPriorityCheck",

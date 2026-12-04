@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import static java.util.Locale.ROOT;
+
 /**
  * Replaces standard C64 load routine at $F4A5.
  * Intercepts load routine at $F4C4 directly after printing "SEARCHING FOR".
@@ -39,7 +41,7 @@ public class LoadFromDirectory extends Patch {
         var wordBus = new WordBus(bus);
         var filename = StringUtil.read(bus, wordBus.readWord(0xBB), bus.read(0xB7));
         if (!filename.contains(".")) {
-            filename = filename.toLowerCase() + ".prg";
+            filename = filename.toLowerCase(ROOT) + ".prg";
         }
 
         try (var file = Files.newInputStream(baseDir.resolve(filename))) {
