@@ -14,7 +14,7 @@ public class C64Application {
     /**
      * Clock.
      */
-    private Clock clock;
+    private final Clock clock;
 
     /**
      * C64.

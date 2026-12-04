@@ -40,7 +40,7 @@ public class C64 {
     /**
      * CPU bus.
      */
-    private C64Bus cpuBus;
+    private final C64Bus cpuBus;
 
     /**
      * CPU.
@@ -50,7 +50,7 @@ public class C64 {
     /**
      * Keyboard.
      */
-    private Keyboard keyboard;
+    private final Keyboard keyboard;
 
     /**
      * Keyboard buffer of the KERNAL, e.g. for pasting text.

@@ -19,7 +19,7 @@ public class CPU6510Debugger extends CPU6510 {
     /**
      * PC to start tracing at.
      */
-    private int tracePoint = -1;
+    private static final int TRACE_POINT = -1;
     /**
      * Is tracing enabled?
      */
@@ -77,7 +77,7 @@ public class CPU6510Debugger extends CPU6510 {
         // Support for manual tracing per java breakpoint.
         //
 
-        if (state.PC == tracePoint) {
+        if (state.PC == TRACE_POINT) {
             trace = true;
         }
 

@@ -33,9 +33,9 @@ public class DebuggerGUI extends JPanel {
     private final JButton stopButton;
     private final JButton refreshButton;
 
-    private StateGUI state;
-    private TraceGUI trace;
-    private DisassemblerGUI disassembler;
+    private final StateGUI state;
+    private final TraceGUI trace;
+    private final DisassemblerGUI disassembler;
     private final MemDumpGUI memDump;
 
     /**

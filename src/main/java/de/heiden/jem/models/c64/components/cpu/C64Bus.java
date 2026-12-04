@@ -36,9 +36,9 @@ public class C64Bus implements BusDevice, Patchable {
     private final BusDevice charset;
     private final BusDevice kernel;
 
-    private BusDevice cartridgeL;
-    private BusDevice cartridgeH;
-    private BusDevice cartridge;
+    private final BusDevice cartridgeL;
+    private final BusDevice cartridgeH;
+    private final BusDevice cartridge;
 
     private final BusDevice openBus;
 

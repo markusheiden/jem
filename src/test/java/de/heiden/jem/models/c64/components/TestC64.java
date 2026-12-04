@@ -37,7 +37,7 @@ public class TestC64 {
     /**
      * CPU bus.
      */
-    private C64Bus cpuBus;
+    private final C64Bus cpuBus;
 
     /**
      * Keyboard buffer of the KERNAL.
@@ -52,7 +52,7 @@ public class TestC64 {
     /**
      * Keyboard.
      */
-    private Keyboard keyboard;
+    private final Keyboard keyboard;
 
     /**
      * VIC.

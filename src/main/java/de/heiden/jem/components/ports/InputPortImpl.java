@@ -22,7 +22,7 @@ public final class InputPortImpl implements InputPort {
     /**
      * Input port listeners.
      */
-    private List<PortListener> inputListenerLists = new ArrayList<>();
+    private final List<PortListener> inputListenerLists = new ArrayList<>();
 
     /**
      * Input port listener array.

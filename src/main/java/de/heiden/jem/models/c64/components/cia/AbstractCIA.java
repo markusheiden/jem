@@ -177,7 +177,7 @@ public abstract class AbstractCIA implements BusDevice, ClockedComponent {
     /**
      * TOD input.
      */
-    private TodInput todInput;
+    private final TodInput todInput;
 
     /**
      * Accumulator of the TOD input: Incremented every cycle, a tick happens when it reaches the CPU clock.

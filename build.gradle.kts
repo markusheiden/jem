@@ -103,7 +103,6 @@ tasks.withType<JavaCompile>().configureEach {
             "EmptyBlockTag",
             "EnumOrdinal",
             "EqualsMissingNullable",
-            "FieldCanBeFinal",
             "HidingField",
             "IdentifierName",
             "ImmutableEnumChecker",
