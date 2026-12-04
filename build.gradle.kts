@@ -97,7 +97,6 @@ tasks.withType<JavaCompile>().configureEach {
             "ClassCanBeStatic",
             "ClassNamedLikeTypeParameter",
             "ConstantField",
-            "DefaultCharset",
             "DefaultLocale",
             "EffectivelyPrivate",
             "EmptyBlockTag",
