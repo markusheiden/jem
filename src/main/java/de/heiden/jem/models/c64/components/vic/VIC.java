@@ -245,7 +245,7 @@ public class VIC implements BusDevice {
      * Update the bad line condition and BA at the start of a cycle of the current raster line.
      * A bad line is a raster line in $30-$F7 whose lower 3 bits match the vertical scroll,
      * if the display has been enabled in raster line $30.
-     * BA is low on bad lines and for the sprite data accesses, see {@link #isBALow(int, int, boolean)}.
+     * BA is low on bad lines and for the sprite data accesses, see {@link #isBALow(int, boolean)}.
      *
      * @param cycle
      *         Number of the current cycle, starting with 1.
@@ -259,7 +259,7 @@ public class VIC implements BusDevice {
         }
         badLine = denInLine30 && raster >= 0x30 && raster <= 0xF7 && (raster & 0x07) == (regControl1 & CONTROL1_SCROLL_Y);
 
-        var ba = isBALow(raster, cycle, badLine);
+        var ba = isBALow(cycle, badLine);
         var value = ba ? 0x00 : 0x01;
         if (value != baPort.outputData()) {
             baPort.setOutputData(value);
@@ -272,14 +272,12 @@ public class VIC implements BusDevice {
      * and from 3 cycles before up to the 2 cycles in which the VIC reads the data of a sprite with DMA on,
      * see {@link #spriteAccessCycle(int)}.
      *
-     * @param raster
-     *         Raster line.
      * @param cycle
      *         Cycle, starting with 1.
      * @param badLine
      *         Is the raster line a bad line?
      */
-    private boolean isBALow(int raster, int cycle, boolean badLine) {
+    private boolean isBALow(int cycle, boolean badLine) {
         if (badLine && cycle >= 12 && cycle <= 54) {
             return true;
         }
