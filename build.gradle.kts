@@ -129,7 +129,6 @@ tasks.withType<JavaCompile>().configureEach {
             "UngroupedOverloads",
             "UnsafeReflectiveConstructionCast",
             "UnusedMethod",
-            "UnusedVariable",
             "Var",
             "VarWithPrimitive"
         )

@@ -1,6 +1,5 @@
 package de.heiden.jem.models.c64.gui.swing.monitor;
 
-import de.heiden.jem.components.bus.BusDevice;
 import de.heiden.jem.components.clock.serialthreads.SerialClock;
 import de.heiden.jem.models.c64.components.C64;
 import de.heiden.jem.models.c64.components.VideoSystem;
@@ -29,9 +28,7 @@ public class DebuggerGUI extends JPanel {
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
     private @Nullable Thread thread;
-    private @Nullable C64 c64;
     private @Nullable CPU6510Debugger cpu;
-    private @Nullable BusDevice bus;
 
     private final JButton runButton;
     private final JButton resumeButton;
@@ -134,9 +131,7 @@ public class DebuggerGUI extends JPanel {
             var c64 = C64.builder(new SerialClock()).debug(true).videoSystem(VideoSystem.selected()).build();
             var cpu = (CPU6510Debugger) c64.getCpu();
             var bus = c64.getCpuBus();
-            this.c64 = c64;
             this.cpu = cpu;
-            this.bus = bus;
 
             trace.setCpu(cpu);
             state.setCpu(cpu);
@@ -152,9 +147,7 @@ public class DebuggerGUI extends JPanel {
                 } catch (Exception e) {
                     logger.error("C64 terminated abnormally", e);
                 } finally {
-                    this.c64 = null;
                     this.cpu = null;
-                    this.bus = null;
                 }
             }, "C64 (debug)");
             thread.start();
