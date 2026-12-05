@@ -17,10 +17,6 @@ public class RealTimeSlowDown extends ClockEvent {
      */
     private final Clock clock;
     /**
-     * Frequency (ticks per second) of clock.
-     */
-    private final long freq;
-    /**
      * How often per second should the clock speed be adjusted? (minus 1).
      */
     private final int div;
@@ -82,7 +78,6 @@ public class RealTimeSlowDown extends ClockEvent {
 
         this.clock = clock;
 
-        this.freq = freq;
         this.div = div - 1;
         incrementFreq = freq / div;
         incrementFreq0 = freq - (div - 1) * incrementFreq;
