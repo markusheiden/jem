@@ -171,6 +171,8 @@ public class CPU6510 implements ClockedComponent {
      * @param patch
      *         Patch
      */
+    // Unrelated to add(int).
+    @SuppressWarnings("UngroupedOverloads")
     public void add(Patch patch) {
         patches.put(patch.getAddress(), patch);
         writePort(0xFF, 0x0001); // Standard memory layout.
@@ -2862,6 +2864,8 @@ public class CPU6510 implements ClockedComponent {
      * @param value
      *         Value.
      */
+    // Unrelated to add(Patch).
+    @SuppressWarnings("UngroupedOverloads")
     protected final void add(int value) {
         if (state.D) {
             addDecimal(value);
