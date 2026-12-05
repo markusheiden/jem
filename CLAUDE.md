@@ -38,6 +38,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Benchmark the clocks (each clock in its own JVM)
 ./gradlew clockBenchmark
 
+# Benchmark the C64 with the serial clock (ticks per second at the BASIC prompt)
+./gradlew c64Benchmark
+
+# Select the serial threads strategy (default FREQUENT5) for run, tests and benchmarks
+./gradlew c64Benchmark -Dserialthreads.strategy=FREQUENT4
+
 # Test the sequential clocks on a single carrier thread (part of check)
 ./gradlew singleCarrierTest
 

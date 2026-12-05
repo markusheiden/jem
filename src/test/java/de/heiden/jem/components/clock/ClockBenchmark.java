@@ -99,6 +99,10 @@ public final class ClockBenchmark {
         var command = new ArrayList<String>();
         command.add(System.getProperty("java.home") + "/bin/java");
         command.add("-Dcomponents=" + COMPONENTS);
+        var strategy = System.getProperty(Strategies.DEFAULT_PROPERTY);
+        if (strategy != null) {
+            command.add("-D" + Strategies.DEFAULT_PROPERTY + "=" + strategy);
+        }
         // For the continuation clock.
         command.add("--add-exports=java.base/jdk.internal.vm=ALL-UNNAMED");
         command.addAll(jvmArgs);

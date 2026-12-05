@@ -151,8 +151,10 @@ tasks.startScripts {
 }
 
 // Pass the video system of the emulator to its JVM, e.g. ./gradlew run -Djem.video=ntsc
+// Pass the serial threads strategy too, e.g. ./gradlew run -Dserialthreads.strategy=FREQUENT5
 tasks.withType<JavaExec>().configureEach {
     System.getProperty("jem.video")?.let { systemProperty("jem.video", it) }
+    System.getProperty("serialthreads.strategy")?.let { systemProperty("serialthreads.strategy", it) }
 }
 
 tasks.named<JavaExec>("run") {
@@ -196,6 +198,14 @@ tasks.register<JavaExec>("clockBenchmark") {
     jvmArgs("--add-exports=$continuationExports")
 }
 
+// Benchmark the C64 with the serial clock, e.g. ./gradlew c64Benchmark -Dserialthreads.strategy=FREQUENT5
+tasks.register<JavaExec>("c64Benchmark") {
+    group = "verification"
+    description = "Benchmarks the C64 with the serial clock."
+    mainClass = "de.heiden.jem.models.c64.C64Benchmark"
+    classpath = sourceSets.test.get().runtimeClasspath
+}
+
 tasks.shadowJar {
     archiveClassifier = ""
     manifest {
@@ -225,6 +235,9 @@ tasks.withType<Test>().configureEach {
     )
 
     ignoreFailures = false
+
+    // Select the serial threads strategy of the tests, e.g. ./gradlew test -Dserialthreads.strategy=FREQUENT5
+    System.getProperty("serialthreads.strategy")?.let { systemProperty("serialthreads.strategy", it) }
 
     // Show the progress of the (slow) tests.
     testLogging {
