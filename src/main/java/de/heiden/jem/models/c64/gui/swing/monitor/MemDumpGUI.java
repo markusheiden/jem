@@ -110,11 +110,11 @@ public class MemDumpGUI extends JPanel {
         var bus = requireNonNull(this.bus, "Bus");
         text.setText(0, row, HexUtil.hexWordPlain(addr));
 
-        for (int i = 0, c = 0; i < 8; i++, c++) {
+        for (var i = 0; i < 8; i++) {
             text.setText(6 + i * 3, row, HexUtil.hexBytePlain(bus.read(addr + i) & 0xFF));
         }
 
-        for (int i = 0, c = 0; i < 8; i++, c++) {
+        for (var i = 0; i < 8; i++) {
             text.setText(30 + i, row, (byte) bus.read(addr + i));
         }
     }
