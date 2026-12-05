@@ -158,6 +158,8 @@ public final class ClockBenchmark {
         /**
          * Count.
          */
+        // Counting is the workload.
+        @SuppressWarnings("UnusedVariable")
         private long count;
 
         @Override

@@ -10,6 +10,8 @@ import static de.heiden.jem.models.c64.components.cpu.PLA.Input.CAS;
  * <p>
  * TODO 2010-10-11 mh: Use AbstractMemory as super class?
  */
+// Unfinished.
+@SuppressWarnings("UnusedVariable")
 public class PLA {
     /**
      * All inputs of the PLA in the correct order.
