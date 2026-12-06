@@ -8,6 +8,9 @@ import org.jspecify.annotations.Nullable;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
 
+import static de.heiden.c64dt.bytes.HexUtil.hexByte;
+import static de.heiden.c64dt.bytes.HexUtil.hexWord;
+
 /**
  * GUI for showing the state of the processor.
  */
@@ -46,11 +49,11 @@ public class StateGUI extends JPanel {
         if (cpu != null) {
             var state = cpu.getState();
 
-            text.setText(0, 0, "PC=" + HexUtil.hexWord(state.PC));
-            text.setText(0, 1, "S =" + HexUtil.hexWord(state.getS()));
-            text.setText(0, 2, "A =" + HexUtil.hexByte(state.A));
-            text.setText(0, 3, "X =" + HexUtil.hexByte(state.X));
-            text.setText(0, 4, "Y =" + HexUtil.hexByte(state.Y));
+            text.setText(0, 0, "PC=" + hexWord(state.PC));
+            text.setText(0, 1, "S =" + hexWord(state.getS()));
+            text.setText(0, 2, "A =" + hexByte(state.A));
+            text.setText(0, 3, "X =" + hexByte(state.X));
+            text.setText(0, 4, "Y =" + hexByte(state.Y));
             text.setText(0, 5, "P =");
             var c = 3;
             text.setText(c++, 5, state.N ? "N" : "n");

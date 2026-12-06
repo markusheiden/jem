@@ -2,6 +2,9 @@ package de.heiden.jem.models.c64.components.cpu;
 
 import de.heiden.c64dt.bytes.HexUtil;
 
+import static de.heiden.c64dt.bytes.HexUtil.hexByte;
+import static de.heiden.c64dt.bytes.HexUtil.hexWord;
+
 /**
  * State of CPU.
  */
@@ -330,12 +333,12 @@ public final class CPU6510State {
     @Override
     public String toString() {
         return
-                "PC=" + HexUtil.hexWord(PC) +
-                ", S=" + HexUtil.hexWord(getS()) +
-                ", A=" + HexUtil.hexByte(A) +
-                ", X=" + HexUtil.hexByte(X) +
-                ", Y=" + HexUtil.hexByte(Y) +
-                ", P=" + HexUtil.hexByte(getP()) +
+                "PC=" + hexWord(PC) +
+                ", S=" + hexWord(getS()) +
+                ", A=" + hexByte(A) +
+                ", X=" + hexByte(X) +
+                ", Y=" + hexByte(Y) +
+                ", P=" + hexByte(getP()) +
                 ", IRQ=" + IRQ +
                 ", NMI=" + NMI;
     }

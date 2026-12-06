@@ -4,6 +4,9 @@ import de.heiden.c64dt.assembler.Opcode;
 import de.heiden.c64dt.bytes.HexUtil;
 import de.heiden.jem.components.bus.BusDevice;
 
+import static de.heiden.c64dt.bytes.HexUtil.hexByte;
+import static de.heiden.c64dt.bytes.HexUtil.hexWord;
+
 /**
  * Monitor.
  */
@@ -17,15 +20,15 @@ public class Monitor {
     public static String state(CPU6510State state) {
         var result = new StringBuilder(64);
         result.append(".  PC=");
-        result.append(HexUtil.hexWord(state.PC));
+        result.append(hexWord(state.PC));
         result.append(" S=");
-        result.append(HexUtil.hexWord(state.getS()));
+        result.append(hexWord(state.getS()));
         result.append(" A=");
-        result.append(HexUtil.hexByte(state.A));
+        result.append(hexByte(state.A));
         result.append(" X=");
-        result.append(HexUtil.hexByte(state.X));
+        result.append(hexByte(state.X));
         result.append(" Y=");
-        result.append(HexUtil.hexByte(state.Y));
+        result.append(hexByte(state.Y));
         result.append(" P=");
         result.append(state.N ? "N" : "n");
         result.append(state.V ? "V" : "v");

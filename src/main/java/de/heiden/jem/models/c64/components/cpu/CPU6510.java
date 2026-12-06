@@ -17,6 +17,9 @@ import org.slf4j.LoggerFactory;
 import java.util.HashMap;
 import java.util.Map;
 
+import static de.heiden.c64dt.bytes.HexUtil.hexByte;
+import static de.heiden.c64dt.bytes.HexUtil.hexWord;
+
 /**
  * CPU.
  */
@@ -3098,7 +3101,7 @@ public class CPU6510 implements ClockedComponent {
             logger.debug(Monitor.disassemble(state.PC, bus));
         }
         var pc = (state.PC - 1) & 0xFFFF;
-        throw new IllegalArgumentException("Illegal opcode " + HexUtil.hexByte(bus.read(pc)) + " at " + HexUtil.hexWord(pc));
+        throw new IllegalArgumentException("Illegal opcode " + hexByte(bus.read(pc)) + " at " + hexWord(pc));
     }
 
     /**
