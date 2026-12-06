@@ -2959,7 +2959,6 @@ public class CPU6510 implements ClockedComponent {
      * @param value
      *         Value.
      */
-    @Interruptible
     protected final int load(int value) {
         state.setZeroNegativeP(value);
         return value;
@@ -3283,7 +3282,6 @@ public class CPU6510 implements ClockedComponent {
      * *LAS: Load A, X and S.
      * (0)
      */
-    @Interruptible
     protected final void las(int value) {
         if (DEBUG) {
             reportIllegalOpcode();
@@ -3302,7 +3300,6 @@ public class CPU6510 implements ClockedComponent {
      * @param value
      *         Argument.
      */
-    @Interruptible
     protected final void lax(int value) {
         if (DEBUG) {
             reportIllegalOpcode();
@@ -3338,7 +3335,6 @@ public class CPU6510 implements ClockedComponent {
      * @param value
      *         Argument.
      */
-    @Interruptible
     protected final void lxa(int value) {
         if (DEBUG) {
             reportIllegalOpcode();
@@ -3419,7 +3415,6 @@ public class CPU6510 implements ClockedComponent {
      * @param value
      *         Argument.
      */
-    @Interruptible
     protected final void sax(int value) {
         if (DEBUG) {
             reportIllegalOpcode();
@@ -3507,7 +3502,6 @@ public class CPU6510 implements ClockedComponent {
      * @param value
      *         Argument.
      */
-    @Interruptible
     protected final void xaa(int value) {
         var magic = halted ? 0xEE : 0xEF;
         var result = (state.A | magic) & state.X & value;
