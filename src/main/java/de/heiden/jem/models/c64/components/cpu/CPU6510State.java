@@ -1,7 +1,5 @@
 package de.heiden.jem.models.c64.components.cpu;
 
-import de.heiden.c64dt.bytes.HexUtil;
-
 import static de.heiden.c64dt.bytes.HexUtil.hexByte;
 import static de.heiden.c64dt.bytes.HexUtil.hexWord;
 
